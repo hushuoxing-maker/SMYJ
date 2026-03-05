@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使命愿景价值观墙 · 10组提示词生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2b3a4a;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .generator-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #f8f9fa;
+            border-radius: 32px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid #cbd5e0;
+        }
+
+        .header {
+            background: #1e2b3c;
+            padding: 28px 36px;
+            color: #ffffff;
+            border-bottom: 4px solid #88a9c4;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #b8ccdc;
+            font-weight: 300;
+            border-left: 3px solid #88a9c4;
+            padding-left: 20px;
+        }
+
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-section {
+            flex: 1.1;
+            min-width: 340px;
+            background: #ffffff;
+            padding: 36px 32px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .input-section h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #1e2b3c;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #cbd5e0;
+            padding-bottom: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 15px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #1e2b3c;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #88a9c4;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(136, 169, 196, 0.15);
+        }
+
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            background: #1e2b3c;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 2px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 15px;
+            border-bottom: 3px solid #88a9c4;
+        }
+
+        .generate-btn:hover {
+            background: #0f1a26;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 20, 40, 0.2);
+        }
+
+        .output-section {
+            flex: 2;
+            background: #f8f9fa;
+            padding: 36px 32px;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .output-header h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #1e2b3c;
+        }
+
+        .badge {
+            background: #cbd5e0;
+            color: #1e2b3c;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .prompts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .prompt-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 26px;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .prompt-item:hover {
+            border-color: #88a9c4;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        .prompt-number {
+            font-size: 13px;
+            font-weight: 600;
+            color: #718096;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .prompt-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #2d3748;
+            margin-bottom: 12px;
+            padding-right: 90px;
+        }
+
+        .copy-btn {
+            background: #edf2f7;
+            color: #1e2b3c;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #cbd5e0;
+            position: absolute;
+            bottom: 20px;
+            right: 26px;
+        }
+
+        .copy-btn:hover {
+            background: #88a9c4;
+            color: white;
+            border-color: #5f7e9c;
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 13px;
+            color: #718096;
+            text-align: right;
+            border-top: 1px dashed #cbd5e0;
+            padding-top: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-card">
+        <div class="header">
+            <h1>使命 · 愿景 · 价值观 · 文化墙</h1>
+            <p>简洁大气 · 文字排版舒适 · 可施工落地 · 10组正立面效果图提示词</p>
+        </div>
+
+        <div class="main">
+            <div class="input-section">
+                <h2>输入内容与风格</h2>
+                
+                <div class="input-group">
+                    <label>空间类型</label>
+                    <input type="text" id="spaceType" value="企业总部大厅" placeholder="例：企业总部大厅 / 会议室主墙">
+                </div>
+
+                <div class="input-group">
+                    <label>使命 (Mission)</label>
+                    <input type="text" id="mission" value="让科技更有温度，让生活更加美好" placeholder="输入使命语句">
+                </div>
+
+                <div class="input-group">
+                    <label>愿景 (Vision)</label>
+                    <input type="text" id="vision" value="成为全球领先的智能科技服务商" placeholder="输入愿景语句">
+                </div>
+
+                <div class="input-group">
+                    <label>价值观 (Values)</label>
+                    <input type="text" id="values" value="创新 · 务实 · 共赢 · 担当" placeholder="例：创新 · 务实 · 共赢 · 担当">
+                </div>
+
+                <div class="input-group">
+                    <label>风格倾向</label>
+                    <select id="styleSelect">
+                        <option value="现代简约" selected>现代简约 · 干净利落</option>
+                        <option value="商务大气">商务大气 · 稳重专业</option>
+                        <option value="轻奢高级">轻奢高级 · 精致质感</option>
+                        <option value="新中式">新中式 · 东方韵味</option>
+                        <option value="科技感">科技感 · 未来线条</option>
+                    </select>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">生成 10 组提示词</button>
+            </div>
+
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <h2>10组正立面提示词</h2>
+                    <span class="badge" id="countDisplay">0 / 10</span>
+                </div>
+                <div class="prompts-grid" id="promptsList">
+                    <div class="prompt-item" style="background: #f1f5f9; text-align: center; padding: 40px;">
+                        <div class="prompt-number">点击生成按钮</div>
+                        <div class="prompt-text" style="color: #94a3b8;">将显示10组使命愿景价值观墙AI提示词</div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    ⚡ 每组均为完整描述 · 可直接用于即梦AI / MidJourney · 正面完全展示
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const spaceTypeInput = document.getElementById('spaceType');
+            const missionInput = document.getElementById('mission');
+            const visionInput = document.getElementById('vision');
+            const valuesInput = document.getElementById('values');
+            const styleSelect = document.getElementById('styleSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const promptsListDiv = document.getElementById('promptsList');
+            const countDisplay = document.getElementById('countDisplay');
+
+            function setLoading() {
+                promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f1f5f9; text-align: center; padding: 40px;"><div class="prompt-number">⏳</div><div class="prompt-text" style="color: #94a3b8;">正在生成10组提示词，请稍候...</div></div>`;
+                countDisplay.innerText = '0 / 10';
+            }
+
+            function setupCopyButtons() {
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const promptText = this.getAttribute('data-prompt');
+                        navigator.clipboard.writeText(promptText).then(() => {
+                            const originalText = this.innerHTML;
+                            this.innerHTML = '✓ 已复制';
+                            this.classList.add('copied');
+                            
+                            setTimeout(() => {
+                                this.innerHTML = originalText;
+                                this.classList.remove('copied');
+                            }, 2000);
+                        }).catch(() => {
+                            alert('复制失败');
+                        });
+                    });
+                });
+            }
+
+            function generatePrompts(spaceType, mission, vision, values, style) {
+                const prompts = [];
+                
+                // 根据风格选择材质和氛围
+                let materials, typography, lighting;
+                
+                if (style === '现代简约') {
+                    materials = ['纯白色烤漆板', '浅灰色微水泥', '白色波浪板', '浅橡木木饰面', '哑光白色艺术涂料'];
+                    typography = ['极细黑体', '超细字体', '清晰简洁的无衬线体', '纤细字体', '现代简约字体'];
+                    lighting = ['嵌入式线性灯带', '防眩光射灯', '均匀洗墙灯光', '顶部筒灯', '隐形灯槽'];
+                } else if (style === '商务大气') {
+                    materials = ['深灰色拉丝金属板', '胡桃木木饰面', '米色皮革硬包', '深蓝色烤漆板', '灰色大理石纹板'];
+                    typography = ['稳重宋体', '商务衬线体', '大气粗体', '正式字体', '庄重字体'];
+                    lighting = ['重点射灯照明', '暖色洗墙灯带', '层次分明射灯', '嵌入式筒灯', '轨道射灯'];
+                } else if (style === '轻奢高级') {
+                    materials = ['深色胡桃木', '古铜色金属板', '珍珠白烤漆板', '烟熏木饰面', '浅米色皮革硬包'];
+                    typography = ['精致衬线体', '纤细金属字', '高级感字体', '优雅字体', '轻奢字体'];
+                    lighting = ['香槟金灯光', '嵌入式灯带洗墙', '重点区域黄金光效', '多层次间接照明', '金属收边内透光'];
+                } else if (style === '新中式') {
+                    materials = ['深色木格栅', '米色艺术涂料', '仿古铜金属', '竹编纹理硬包', '宣纸纹理漆'];
+                    typography = ['书法字体', '宋体演变', '东方韵味字体', '楷书风格', '中式书法'];
+                    lighting = ['暖色灯带洗墙', '隐藏式暖光', '氛围光晕', '温润照明', '中式意境灯光'];
+                } else { // 科技感
+                    materials = ['深蓝色金属烤漆', '银色拉丝不锈钢', '深灰色微水泥', '蓝色渐变玻璃', '太空灰铝板'];
+                    typography = ['科技字体', '几何线条字体', '未来感字体', '纤细科技体', 'LED发光字'];
+                    lighting = ['蓝色LED灯带', '冷白光洗墙', '霓虹光效', '呼吸灯效果', '动态光影'];
+                }
+
+                for (let i = 0; i < 10; i++) {
+                    const material = materials[i % materials.length];
+                    const font = typography[i % typography.length];
+                    const light = lighting[i % lighting.length];
+                    
+                    let layout = '';
+                    if (i % 3 === 0) layout = '采用竖向三列布局，左侧使命，中间愿景，右侧价值观，文字层级分明';
+                    else if (i % 3 === 1) layout = '采用上下分区，上方主题标题，下方三行并排展示使命、愿景、价值观';
+                    else layout = '采用中心聚焦布局，中央突出企业Logo，四周环绕使命、愿景、价值观';
+                    
+                    let prompt = `在${spaceType}，一面方正垂直的${material}文化墙，${layout}。主题“使命 · 愿景 · 价值观”以${font}突出于顶部，使命语句“${mission}”以清晰中文排列，愿景“${vision}”以适中字号呈现，价值观“${values}”以${font}错落分布，${light}均匀照明，整体简洁大气、文字排版舒适，可施工落地，文化墙正面完全展示。`;
+                    
+                    prompts.push(prompt);
+                }
+                
+                return prompts;
+            }
+
+            function renderPrompts(prompts) {
+                if (!prompts || prompts.length === 0) {
+                    promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f1f5f9; text-align: center; padding: 40px;"><div class="prompt-number">⚠️</div><div class="prompt-text" style="color: #94a3b8;">生成失败，请重试</div></div>`;
+                    countDisplay.innerText = '0 / 10';
+                    return;
+                }
+
+                let html = '';
+                prompts.forEach((prompt, idx) => {
+                    const escapedPrompt = prompt.replace(/"/g, '&quot;');
+                    html += `
+                        <div class="prompt-item">
+                            <div class="prompt-number">第 ${idx+1} 组 · 正立面完全展示</div>
+                            <div class="prompt-text">${prompt}</div>
+                            <button class="copy-btn" data-prompt="${escapedPrompt}">📋 复制</button>
+                        </div>
+                    `;
+                });
+                
+                promptsListDiv.innerHTML = html;
+                countDisplay.innerText = `${prompts.length} / 10`;
+                setupCopyButtons();
+            }
+
+            function handleGenerate() {
+                const spaceType = spaceTypeInput.value.trim() || '企业总部大厅';
+                const mission = missionInput.value.trim() || '让科技更有温度，让生活更加美好';
+                const vision = visionInput.value.trim() || '成为全球领先的智能科技服务商';
+                const values = valuesInput.value.trim() || '创新 · 务实 · 共赢 · 担当';
+                const style = styleSelect.value;
+                
+                setLoading();
+                
+                setTimeout(() => {
+                    try {
+                        const prompts = generatePrompts(spaceType, mission, vision, values, style);
+                        renderPrompts(prompts);
+                    } catch (e) {
+                        promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f1f5f9; text-align: center; padding: 40px;"><div class="prompt-number">❌</div><div class="prompt-text" style="color: #94a3b8;">生成出错</div></div>`;
+                        countDisplay.innerText = '0 / 10';
+                        console.error(e);
+                    }
+                }, 120);
+            }
+
+            generateBtn.addEventListener('click', handleGenerate);
+            
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    handleGenerate();
+                }, 150);
+            });
+        })();
+    </script>
+</body>
+</html>
